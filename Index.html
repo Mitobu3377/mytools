@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rechner - Tool Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding-top: 30px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .tool-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .tool-card h2 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .tool-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .tool-link:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 Rechner</h1>
+            <p>Your all-in-one tool collection for everyday calculations and utilities</p>
+        </header>
+
+        <div class="tools-grid">
+            <a href="calculator.html" class="tool-card">
+                <div class="tool-icon">🧮</div>
+                <h2>Calculator</h2>
+                <p>Perform basic and advanced mathematical calculations with ease. Perfect for quick math operations.</p>
+                <span class="tool-link">Open Calculator</span>
+            </a>
+
+            <a href="converter.html" class="tool-card">
+                <div class="tool-icon">🔄</div>
+                <h2>Unit Converter</h2>
+                <p>Convert between different units of measurement including length, weight, temperature, and more.</p>
+                <span class="tool-link">Open Converter</span>
+            </a>
+
+            <a href="timer.html" class="tool-card">
+                <div class="tool-icon">⏱️</div>
+                <h2>Timer & Stopwatch</h2>
+                <p>Set timers, use a stopwatch, or manage multiple countdowns for your daily tasks.</p>
+                <span class="tool-link">Open Timer</span>
+            </a>
+
+            <a href="currency.html" class="tool-card">
+                <div class="tool-icon">💱</div>
+                <h2>Currency Exchange</h2>
+                <p>Get real-time currency conversion rates and compare exchange rates across different currencies.</p>
+                <span class="tool-link">Open Currency</span>
+            </a>
+
+            <a href="bmi.html" class="tool-card">
+                <div class="tool-icon">⚖️</div>
+                <h2>BMI Calculator</h2>
+                <p>Calculate your Body Mass Index and get personalized health insights based on your metrics.</p>
+                <span class="tool-link">Open BMI</span>
+            </a>
+
+            <a href="password.html" class="tool-card">
+                <div class="tool-icon">🔐</div>
+                <h2>Password Generator</h2>
+                <p>Generate secure, random passwords with customizable length and character requirements.</p>
+                <span class="tool-link">Open Generator</span>
+            </a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Rechner. All rights reserved. | Made with ❤️</p>
+        </footer>
+    </div>
+</body>
+</html>
