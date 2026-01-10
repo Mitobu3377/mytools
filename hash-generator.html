@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .algorithm-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .radio-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-wrapper input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-wrapper label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        .btn-copy {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-copy:hover {
+            background: #e8e8e8;
+            border-color: #999;
+        }
+
+        .btn-clear {
+            background: #ff6b6b;
+            color: white;
+            flex: 0 1 auto;
+        }
+
+        .btn-clear:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #eee;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+        }
+
+        .result-item h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #333;
+            line-height: 1.6;
+            position: relative;
+            padding-right: 45px;
+        }
+
+        .copy-btn-small {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn-small:hover {
+            background: #764ba2;
+        }
+
+        .empty-state {
+            color: #999;
+            text-align: center;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+
+        .copy-feedback {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .copy-feedback.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .algorithm-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Hash Generator</h1>
+
+        <div class="form-group">
+            <label for="input-text">Enter Text or Paste Data</label>
+            <textarea id="input-text" placeholder="Enter the text you want to hash..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Select Algorithm</label>
+            <div class="algorithm-group">
+                <div class="radio-wrapper">
+                    <input type="radio" id="md5" name="algorithm" value="md5" checked>
+                    <label for="md5">MD5</label>
+                </div>
+                <div class="radio-wrapper">
+                    <input type="radio" id="sha1" name="algorithm" value="sha1">
+                    <label for="sha1">SHA1</label>
+                </div>
+                <div class="radio-wrapper">
+                    <input type="radio" id="sha256" name="algorithm" value="sha256">
+                    <label for="sha256">SHA256</label>
+                </div>
+                <div class="radio-wrapper">
+                    <input type="radio" id="sha512" name="algorithm" value="sha512">
+                    <label for="sha512">SHA512</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-generate" id="generate-btn">Generate Hash</button>
+            <button class="btn-clear" id="clear-btn">Clear</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="empty-state">Hashes will appear here...</div>
+        </div>
+    </div>
+
+    <div class="copy-feedback" id="copy-feedback">✓ Copied to clipboard!</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-md5/0.7.3/md5.min.js"></script>
+
+    <script>
+        const inputText = document.getElementById('input-text');
+        const generateBtn = document.getElementById('generate-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const resultsContainer = document.getElementById('results');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        generateBtn.addEventListener('click', generateHash);
+        clearBtn.addEventListener('click', clearAll);
+        inputText.addEventListener('keypress', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                generateHash();
+            }
+        });
+
+        function generateHash() {
+            const text = inputText.value;
+
+            if (!text) {
+                alert('Please enter some text to hash');
+                return;
+            }
+
+            const algorithm = document.querySelector('input[name="algorithm"]:checked').value;
+            let hash = '';
+
+            try {
+                switch (algorithm) {
+                    case 'md5':
+                        hash = md5(text);
+                        break;
+                    case 'sha1':
+                        hash = CryptoJS.SHA1(text).toString();
+                        break;
+                    case 'sha256':
+                        hash = CryptoJS.SHA256(text).toString();
+                        break;
+                    case 'sha512':
+                        hash = CryptoJS.SHA512(text).toString();
+                        break;
+                }
+
+                displayResult(algorithm.toUpperCase(), hash);
+            } catch (error) {
+                alert('Error generating hash: ' + error.message);
+            }
+        }
+
+        function displayResult(algorithm, hash) {
+            resultsContainer.innerHTML = `
+                <div class="result-item">
+                    <h3>${algorithm}</h3>
+                    <div class="result-box">
+                        ${hash}
+                        <button class="copy-btn-small" onclick="copyToClipboard('${hash}')">Copy</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                copyFeedback.classList.add('show');
+                setTimeout(() => {
+                    copyFeedback.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+
+        function clearAll() {
+            inputText.value = '';
+            resultsContainer.innerHTML = '<div class="empty-state">Hashes will appear here...</div>';
+            inputText.focus();
+        }
+    </script>
+</body>
+</html>
